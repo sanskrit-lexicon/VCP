@@ -33,6 +33,8 @@ TE_RE = re.compile(r"^(\d+):(\S):\s+te: ?(.*)$")
 VCP_RE = re.compile(r"^(\d+):(\S):\s+vcp: ?(.*)$")
 LINE_RE = re.compile(r"^(\d+):(\S):\s+(\w+): ?(.*)$")
 NUMERIC_ROW_RE = re.compile(r"^<>\s*[\d\s.,/]*$")
+TABLE_CELL_RE = re.compile(r"<C\d+>")  # <C1>30 <C2>31 ... : a tagged table cell
+NUMBER_FIRST_RE = re.compile(r"^<>\s*\d")  # a number, then a page marker or a word
 TAG_RE = re.compile(r"</?([A-Za-z]+)[0-9]?>")
 
 LONG_LEN = 300  # vac00a.py: lt >= 300
@@ -76,10 +78,16 @@ def letters(text):
 
 
 def vcp_kind(vcp):
-    if vcp == "<Picture>":
-        return "picture"
+    """What Cologne put on the line: vac00a.py matches '<Picture>' exactly, so a
+    picture line that carries a page marker is caught by the length rule only."""
+    if vcp.startswith("<Picture>"):
+        return "picture" if vcp == "<Picture>" else "picture+page-marker"
     if NUMERIC_ROW_RE.match(vcp):
         return "numeric-row"
+    if TABLE_CELL_RE.search(vcp):
+        return "table-cell"
+    if NUMBER_FIRST_RE.match(vcp):
+        return "number+text"
     return "text"
 
 
