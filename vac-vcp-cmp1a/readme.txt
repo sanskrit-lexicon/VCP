@@ -34,7 +34,26 @@ Our procedure now is to revise, by various means, vac2.txt and vcp.txt
 and then to recompute vcp2.txt, gathering statistics on differences.
 
 See readme_changes.txt for details of the progression of changes
-to va
+to vac2.txt and vcp2.txt.
+
+NOTE (29-12-2026, H9312 triage of #19 and #29).  Everything after this
+note describes the INITIAL layout of 17-03-2021 (commit 22d9a4a).  Those files
+were renamed or deleted the next day, so none of the commands below runs as
+written.  Current names, from git (all dated 18-03-2021):
+
+  make_vcp1a.py        -> gone (62d5914); use make_vcp1.py + redo_vcp2.sh
+  temp_vcp1a.txt       -> temp_vcp1.txt
+  temp_vcp2a_map.txt   -> vcp2_map.txt
+  make_vac2a.py        -> vac00a.py (renamed in 1bc92c7)
+  vac2a_picturedata.txt -> picturedata.txt (renamed in 1bc92c7)
+  vac2a.txt            -> gone (fe90932); its '?' lines were written INTO vac2.txt
+  vcp2a.txt            -> gone (ecbe34a); use vcp2.txt
+
+What picturedata.txt actually holds is censused by
+  python scripts/picturedata_census.py
+(195 records: 70 where Cologne has '<Picture>', 187 TE lines of 300+ chars,
+62 in both; the long lines are Tirupati table rows, not pictures).
+
 * temp_vcp1a.txt and temp_vcp2a_map.txt
 # make temp_vcp1a.txt in same format as ../vac-vcp-cmp1/vcp1.txt
 
